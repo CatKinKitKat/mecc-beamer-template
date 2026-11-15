@@ -1,0 +1,59 @@
+% !TeX program = XeLaTeX
+% !TeX encoding = UTF-8
+% !TeX spellcheck = pt_PT
+% !TeX root = main
+% Pandoc-facing copy of the IPBeja Beamer template. Do not edit generated output.
+\documentclass[xcolor=svgnames,t]{beamer}
+\usepackage[portuguese]{babel}
+\usepackage{fontspec}
+\setmainfont[Path=fonts/,Extension=.otf,UprightFont=texgyrepagella-regular,BoldFont=texgyrepagella-bold,ItalicFont=texgyrepagella-italic,BoldItalicFont=texgyrepagella-bolditalic]{texgyrepagella-regular}
+\usepackage{graphicx,booktabs,amsmath,csquotes,tikz,multicol,longtable}
+
+\newcounter{none}
+\usepackage[backend=biber,style=apa,sorting=nyt]{biblatex}
+\DeclareLanguageMapping{portuguese}{portuguese-apa}
+\addbibresource{main.bib}
+
+% IPBeja palette; presentation styling is intentionally separate from report norms.
+\definecolor{ipbgreen}{RGB}{166,204,59}
+\definecolor{ipbbrown}{RGB}{153,80,42}
+\definecolor{estigred}{RGB}{150,0,24}
+\usetheme{Rochester}
+\useoutertheme{infolines}
+\usecolortheme[named=estigred]{structure}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+
+% Pandoc metadata variables.
+\title[$if(shorttitle)$$shorttitle$$else$$title$$endif$]{$title$}
+\subtitle{$subtitle$}
+\author{$for(author)$$author$$sep$\\$endfor$}
+\institute{$if(institute)$$institute$$else$Escola Superior de Tecnologia e Gestão\\Instituto Politécnico de Beja$endif$}
+\titlegraphic{\includegraphics[height=1.6cm]{resources/estig.png}}
+\date{$if(date)$$date$$else$Beja, \the\year$endif$}
+
+% Minimal Pandoc support.
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}%
+  \setlength{\parskip}{0pt}%
+}
+
+\begin{document}
+\begin{frame}[plain]
+  \titlepage
+\end{frame}
+
+$if(toc)$
+\begin{frame}{Estrutura}
+  \tableofcontents[hideallsubsections]
+\end{frame}
+$endif$
+
+$body$
+
+$if(bibliography)$
+\begin{frame}[allowframebreaks]{Referências Bibliográficas}
+  \printbibliography
+\end{frame}
+$endif$
+\end{document}
