@@ -35,7 +35,7 @@ TEX_FILE="$WORKDIR/$BASENAME.tex"
 
 echo "Generating LaTeX from $INPUT_MD ..."
 pandoc "$INPUT_MD" \
-  --from=markdown \
+  --from=markdown+autolink_bare_uris \
   --to=beamer \
   --standalone \
   --template="$REPO_ROOT/pandoc-template.tex" \
