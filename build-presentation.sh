@@ -25,9 +25,9 @@ cp "$REPO_ROOT/latexmkrc" "$WORKDIR/"
 cp -r "$REPO_ROOT/fonts" "$WORKDIR/"
 cp -r "$REPO_ROOT/resources" "$WORKDIR/"
 cp "$REPO_ROOT/main.bib" "$WORKDIR/" 2>/dev/null || true
-
-# Copy images next to the input Markdown so relative figure refs resolve.
+# Copy images and any local bibliography next to the input Markdown.
 INPUT_DIR="$(dirname "$INPUT_MD")"
+find "$INPUT_DIR" -maxdepth 1 -type f -iname '*.bib' -exec cp {} "$WORKDIR/" \;
 find "$INPUT_DIR" -maxdepth 1 -type f \( -iname '*.png' -o -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.svg' -o -iname '*.pdf' \) -exec cp {} "$WORKDIR/" \;
 
 BASENAME="$(basename "${OUTPUT_PDF%.pdf}")"
@@ -39,9 +39,17 @@ pandoc "$INPUT_MD" \
   --to=beamer \
   --standalone \
   --template="$REPO_ROOT/pandoc-template.tex" \
+  --biblatex \
   --output="$TEX_FILE"
 
-echo "Compiling PDF with XeLaTeX ..."
+  # Pandoc disables the table counter for longtables; restore it so captions
+  # appear in lists of tables.
+  if command -v sed >/dev/null 2>&1; then
+  sed -i '' 's/\\LTcaptype{none}/\\LTcaptype{table}/g' "$TEX_FILE" 2>/dev/null || \
+  sed -i 's/\\LTcaptype{none}/\\LTcaptype{table}/g' "$TEX_FILE"
+  fi
+
+  echo "Compiling PDF with XeLaTeX ..."
 cd "$WORKDIR"
 latexmk -xelatex -interaction=nonstopmode -halt-on-error \
   "$BASENAME.tex"
