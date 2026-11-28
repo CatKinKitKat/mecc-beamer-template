@@ -4,7 +4,7 @@ This project is for slide presentations, not formal academic reports. The report
 
 Compile with XeLaTeX and Biber (`latexmk -xelatex main.tex`; Overleaf compiler: XeLaTeX). Replace the title, author, date and sample slide. Add your sources to `main.bib` and cite with APA author–date commands such as `\\parencite{key}`. Verify the course-specific requirements for presentations separately; the report norms' page layout and pagination rules are not applied to slides.
 
-## Markdown → PDF with Pandoc
+## Markdown -> PDF with Pandoc
 
 The repo includes `pandoc-template.tex`, a Pandoc-facing copy of the template with all cover/front-matter variables wired to Markdown front matter and a `$body$` insertion point for the Markdown content. Use it from the repository root so relative paths (`fonts/`, `resources/`, `main.bib`) resolve.
 
