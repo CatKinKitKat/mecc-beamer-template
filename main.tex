@@ -1,34 +1,39 @@
-% !TeX program = XeLaTeX
-% !TeX encoding = UTF-8
-% !TeX spellcheck = pt_PT
-% !TeX root = main
-% IPBeja presentation starter. Academic-work layout rules apply to written reports,
-% not to slides; use the companion mecc-report-template for formal submissions.
-\documentclass[xcolor=svgnames,t]{beamer}
+% Standalone Beamer starter. Build: xelatex main.tex; biber main; xelatex main.tex (twice).
+\documentclass[aspectratio=169,t]{beamer}
+
+% Use the report template's bundled typeface; slides keep presentation styling.
 \usepackage[portuguese]{babel}
+% \usepackage[british]{babel}
 \usepackage{fontspec}
-\setmainfont[Path=fonts/,Extension=.otf,UprightFont=texgyrepagella-regular,BoldFont=texgyrepagella-bold,ItalicFont=texgyrepagella-italic,BoldItalicFont=texgyrepagella-bolditalic]{texgyrepagella-regular}
-\usepackage{graphicx,booktabs,amsmath,csquotes,tikz,multicol}
+\setmainfont{EB Garamond}[Path=fonts/eb-garamond/,Extension=.otf,UprightFont=EBGaramond-Regular,ItalicFont=EBGaramond-Italic,BoldFont=EBGaramond-Bold,BoldItalicFont=EBGaramond-BoldItalic]
+\setsansfont{EB Garamond}[Path=fonts/eb-garamond/,Extension=.otf,UprightFont=EBGaramond-Regular,ItalicFont=EBGaramond-Italic,BoldFont=EBGaramond-Bold,BoldItalicFont=EBGaramond-BoldItalic]
+\usepackage{graphicx,booktabs,tabularx,array,amsmath,csquotes}
 \usepackage[backend=biber,style=apa,sorting=nyt]{biblatex}
 \DeclareLanguageMapping{portuguese}{portuguese-apa}
 \addbibresource{main.bib}
+\usepackage{xurl}
 
-% IPBeja palette; presentation styling is intentionally separate from report norms.
+% Simple IPBeja palette; slide typography and spacing are not report-page rules.
 \definecolor{ipbgreen}{RGB}{166,204,59}
-\definecolor{ipbbrown}{RGB}{153,80,42}
-\definecolor{estigred}{RGB}{150,0,24}
-\usetheme{Rochester}
-\useoutertheme{infolines}
-\usecolortheme[named=estigred]{structure}
+\definecolor{ipbforest}{RGB}{56,74,30}
+\usetheme{default}
+\usecolortheme[named=ipbforest]{structure}
+\setbeamercolor{title}{fg=ipbforest}
+\setbeamercolor{frametitle}{fg=ipbforest,bg=ipbgreen!20}
+\setbeamercolor{block title}{fg=ipbforest,bg=ipbgreen!35}
+\setbeamertemplate{headline}{}
+\setbeamertemplate{frametitle continuation}{}
+\setbeamertemplate{bibliography item}{}
 \setbeamertemplate{navigation symbols}{}
 \setbeamertemplate{footline}[frame number]
+\setbeamertemplate{caption}[numbered]
 
-% Replace example metadata before use.
-\title[Trabalho]{[Título da apresentação]}
-\subtitle{[Subtítulo opcional]}
-\author{[Nome(s) completo(s)]}
-\institute{Escola Superior de Tecnologia e Gestão\\Instituto Politécnico de Beja}
-\titlegraphic{\includegraphics[height=1.6cm]{resources/estig.png}}
+% Replace bracketed metadata before presenting.
+\title[Short title]{[Presentation title]}
+\subtitle{[Optional subtitle]}
+\author{[Full name(s)]}
+\institute{[School / programme]\\Instituto Politécnico de Beja}
+\titlegraphic{\includegraphics[height=1.1cm]{resources/ipbeja_logo.png}}
 \date{Beja, \the\year}
 
 \begin{document}
@@ -36,14 +41,13 @@
   \titlepage
 \end{frame}
 
-\begin{frame}{Estrutura}
+\begin{frame}{Contents}
   \tableofcontents[hideallsubsections]
 \end{frame}
 
-% Organise content in slides/<topic>.tex; cite sources using APA author-date.
-\input{slides/sample}
+\input{slides/sample.tex}
 
-\begin{frame}[allowframebreaks]{Referências Bibliográficas}
+\begin{frame}[allowframebreaks]{References}
   \printbibliography
 \end{frame}
 \end{document}

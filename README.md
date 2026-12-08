@@ -1,71 +1,31 @@
 # IPBeja Beamer presentation template
 
-This project is for slide presentations, not formal academic reports. The report template is `../mecc-report-template` and carries the IPBeja written-work layout settings.
+A standalone Beamer project using the report template's bundled EB Garamond font, institutional logo, and APA/Biber bibliography setup. Slide layout is presentation-specific; the written-report margin, pagination, and line-spacing rules do not apply to slides.
 
-Compile with XeLaTeX and Biber (`latexmk -xelatex main.tex`; Overleaf compiler: XeLaTeX). Replace the title, author, date and sample slide. Add your sources to `main.bib` and cite with APA author–date commands such as `\\parencite{key}`. Verify the course-specific requirements for presentations separately; the report norms' page layout and pagination rules are not applied to slides.
+## Build
 
-## Markdown -> PDF with Pandoc
-
-The repo includes `pandoc-template.tex`, a Pandoc-facing copy of the template with all cover/front-matter variables wired to Markdown front matter and a `$body$` insertion point for the Markdown content. Use it from the repository root so relative paths (`fonts/`, `resources/`, `main.bib`) resolve.
+Requirements: XeLaTeX, Biber, and TeX Live packages for Beamer, `fontspec`, `babel`, `biblatex-apa`, `booktabs`, and `hyperref`.
 
 ```sh
-pandoc presentation.md \
-  --from=markdown \
-  --to=beamer \
-  --standalone \
-  --template=pandoc-template.tex \
-  --output=presentation.tex
-
-latexmk -xelatex -interaction=nonstopmode -halt-on-error presentation.tex
+xelatex main.tex
+biber main
+xelatex main.tex
+xelatex main.tex
 ```
 
-### Required Markdown front matter
+Run the commands from this directory. The font and logo assets are bundled; EB Garamond is under SIL OFL 1.1 (`fonts/eb-garamond/OFL.txt`). No host font installation or custom `latexmkrc` path is required.
 
-```markdown
----
-title: "Título da apresentação"
-subtitle: "Subtítulo opcional"
-author:
-  - "Nome completo 1"
-  - "Nome completo 2"
-institute: "Escola Superior de Tecnologia e Gestão\\\\Instituto Politécnico de Beja"
-date: "Novembro 2026"
-toc: true
----
+## Start a presentation
 
-# Introdução
+1. Replace the bracketed `title`, `subtitle`, `author`, and `institute` values in `main.tex`.
+2. Edit `slides/sample.tex` or add topic `.tex` files and `\input` them from `main.tex`.
+3. Add citations to `main.bib` and cite with `\textcite{key}` or `\parencite{key}`. The final references frame grows as needed.
+4. Use short frames. Keep table text readable and render all slides to check fit.
 
-## Contexto
+## Included
 
-- Ponto 1
-- Ponto 2
+- 16:9 slides, standard CambridgeUS theme, restrained IPBeja green palette, frame numbers, and no navigation buttons.
+- The report template's bundled EB Garamond files and IPBeja logo.
+- Native Beamer frames, sections, lists, tables, figures, and APA author-date citations via BibLaTeX/Biber.
 
-## Objetivos
-
-- Objetivo 1
-- Objetivo 2
-
-# Desenvolvimento
-
-## Tópico
-
-Conteúdo do slide...
-
-### Subtópico
-
-- Item
-- Item
-
-# Conclusão
-
-- Conclusão 1
-- Conclusão 2
-```
-
-### Notes
-
-- `--to=beamer` generates Beamer frames; `#` becomes a frame title, `##` becomes a block/section within the frame.
-- The template loads `longtable`, `booktabs`, `tikz` for Pandoc tables and diagrams.
-- Fonts and ESTIG logo are loaded via relative paths; run from the repo root.
-- Bibliography: add sources to `main.bib` and cite with `[@key]` in Markdown; the template prints references on the final frame.
-- The `toc: true` front-matter variable adds a table-of-contents slide after the title page.
+`main.tex` is the entry point; `slides/` holds example content; `main.bib` is the bibliography. The template intentionally has no custom class, Pandoc template, Python conversion, or hard-coded machine-specific build configuration.
