@@ -1,10 +1,10 @@
 # IPBeja Beamer presentation template
 
-A standalone Beamer project using the report template's bundled EB Garamond font, institutional logo, and APA/Biber bibliography setup. Slide layout is presentation-specific; the written-report margin, pagination, and line-spacing rules do not apply to slides.
+A standalone Beamer project using the report template's bundled EB Garamond font, institutional logo, and IEEE numeric/Biber bibliography setup. Slide layout is presentation-specific; the written-report margin, pagination, and line-spacing rules do not apply to slides.
 
 ## Build
 
-Requirements: XeLaTeX, Biber, and TeX Live packages for Beamer, `fontspec`, `babel`, `biblatex-apa`, `booktabs`, and `hyperref`.
+Requirements: XeLaTeX, Biber, and TeX Live packages for Beamer, `fontspec`, `babel`, `biblatex`, `booktabs`, and `hyperref`.
 
 ```sh
 xelatex main.tex
@@ -26,6 +26,6 @@ Run the commands from this directory. The font and logo assets are bundled; EB G
 
 - 16:9 slides, standard CambridgeUS theme, restrained IPBeja green palette, frame numbers, and no navigation buttons.
 - The report template's bundled EB Garamond files and IPBeja logo.
-- Native Beamer frames, sections, lists, tables, figures, and APA author-date citations via BibLaTeX/Biber.
+- Native Beamer frames, sections, lists, tables, figures, and IEEE numeric citations via BibLaTeX/Biber.
 
 `main.tex` is the entry point; `slides/` holds example content; `main.bib` is the bibliography. The template intentionally has no custom class, Pandoc template, Python conversion, or hard-coded machine-specific build configuration.
